@@ -85,14 +85,14 @@ def work_units(job: dict, base, cores) -> list[dict]:
             for fold in folds:
                 units.append({"kind": "cv", "cfg": cfg, "fold": fold,
                               "cost": _cost(cfg), "measure_eff": False})
-    elif stage == "extra":
+    elif stage in ("extra", "review2"):
         # v1.6: whole models listed by the notebook (low-data draws, pathology
         # encoders), all six folds each, model-major so a cut-short session
         # leaves complete models.
         for m in job["extra_models"]:
             cfg = experiment_config_from_dict(m["cfg"])
-            for fold in range(n_folds(cores)):
-                units.append({"kind": "cv", "cfg": cfg, "fold": fold,
+            for fold in (m.get("folds") or range(n_folds(cores))):
+                units.append({"kind": "cv", "cfg": cfg, "fold": int(fold),
                               "cost": float(m.get("cost", 1.0)),
                               "measure_eff": bool(m.get("measure_eff", False))})
     elif stage == "data_efficiency":

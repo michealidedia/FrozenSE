@@ -19,7 +19,7 @@ Modules
 Quick start: see README.md and docs/REPRODUCE.md.
 """
 
-__version__ = "1.6.2"
+__version__ = "1.7.0"
 
 from .config import (
     ExperimentConfig, SplitConfig, DataConfig, AugConfig,

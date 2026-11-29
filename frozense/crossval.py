@@ -393,6 +393,13 @@ def run_cross_validation(
         result, _ = evaluate(model, _loader(test_ds, cfg), criterion, device,
                              cfg, model_name=base_cfg.name, compute_loss=False)
 
+        # Per-Gleason-pattern detection on the same test patches (never fatal).
+        try:
+            from .pergrade import per_grade_counts, save_per_grade
+            save_per_grade(cfg.run_dir, per_grade_counts(model, test_ds, cfg, device))
+        except Exception as e:  # noqa: BLE001
+            print(f"  per-grade counts skipped: {type(e).__name__}: {e}", flush=True)
+
         if measure_eff and not efficiency:
             efficiency = measure_efficiency(model, cfg, device=device)
 
