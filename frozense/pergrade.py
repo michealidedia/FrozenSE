@@ -85,6 +85,26 @@ def per_grade_counts(model, ds, cfg, device) -> dict:
     return out
 
 
+WEIGHTS_FILE = "model_trainable.pt"
+
+
+def save_trainable_weights(model, run_dir: str) -> str:
+    """Save every trained parameter plus all buffers (fp16), not the frozen encoder.
+
+    Rebuild the model from the same config (which downloads the frozen
+    encoder) and call `model.load_state_dict(sd, strict=False)`.
+    """
+    import torch
+    trainable = {n for n, p in model.named_parameters() if p.requires_grad}
+    sd = {}
+    for k, v in model.state_dict().items():
+        if k in trainable or k not in dict(model.named_parameters()):
+            sd[k] = v.detach().cpu().half() if v.is_floating_point() else v.detach().cpu()
+    path = os.path.join(run_dir, WEIGHTS_FILE)
+    torch.save(sd, path)
+    return path
+
+
 def save_per_grade(run_dir: str, counts: dict) -> str:
     path = os.path.join(run_dir, PER_GRADE_FILE)
     with open(path, "w") as fh:

@@ -399,6 +399,11 @@ def run_cross_validation(
             save_per_grade(cfg.run_dir, per_grade_counts(model, test_ds, cfg, device))
         except Exception as e:  # noqa: BLE001
             print(f"  per-grade counts skipped: {type(e).__name__}: {e}", flush=True)
+        try:
+            from .pergrade import save_trainable_weights
+            save_trainable_weights(model, cfg.run_dir)
+        except Exception as e:  # noqa: BLE001
+            print(f"  weights not saved: {type(e).__name__}: {e}", flush=True)
 
         if measure_eff and not efficiency:
             efficiency = measure_efficiency(model, cfg, device=device)
