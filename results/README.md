@@ -10,6 +10,12 @@
 | `tables/lowdata_by_draw.csv`, `tables/lowdata_pooled.csv` | The 5-core experiment |
 | `tables/ablation_tests.csv` | One-change ablations of FrozenSE-SAM |
 | `tables/efficiency.csv` | Parameters, latency, throughput and memory |
+| `tables/replicate_main_results.csv` | Run-averaged pooled metrics with bootstrap CIs, single-run Dice and run SD |
+| `tables/replicate_paired_tests.csv` | Paired tests on run-averaged per-core Dice, Holm-corrected within families |
+| `tables/replicate_per_slide_dice.csv`, `tables/replicate_patch_accounting.csv` | Per-slide Dice of every run, and patch accounting averaged over runs |
+| `tables/sensitivity_decoder_width_tversky.csv` | Decoder-width and Tversky-weight variants of FrozenSE-SAM against the final model (folds 0, 2, 4) |
+| `tables/detection_by_gleason_pattern.csv`, `tables/detection_by_gleason_pattern_tests.csv` | Share of benign and Gleason pattern 3, 4, 5 pixels labelled tumour, and paired tests against the U-Net |
+| `tables/replicate_facts.json` | Every number quoted in the revised manuscript |
 | `fold_manifests/` | The cores in the training, validation and test partition of each fold |
 
 Folder names in `raw_runs.zip`:
@@ -24,4 +30,10 @@ Folder names in `raw_runs.zip`:
 | `proposed_frozense_sam`, `improved_skip` | Development steps: fully frozen without skips; with skips |
 | `ablation_se_off`, `ablation_aux_sdf`, `loss_focal_tversky`, `loss_dice` | Ablations (folds 0, 2, 4) |
 | `lowdata5_frozense_d*`, `lowdata5_unet_d*` | 5-core experiment, one folder per draw |
+| `pfm_uni_linear_head`, `pfm_uni_fully_frozen` | UNI component ablations, first run (seed 42) |
+| `r2_pergrade_uni`, `r3_uni_run3` | FrozenSE-UNI, runs 2 (seed 42) and 3 (seed 1042), with per-pattern pixel counts (`per_grade.json`) |
+| `r2_pergrade_unet` | U-Net (ImageNet), run 2 (seed 42), with per-pattern pixel counts |
+| `r3_uni_linear_run2`, `r3_uni_frozen_run2` | UNI component ablations, run 2 (seed 1042), with per-pattern pixel counts |
+| `r2_decoder_half`, `r2_decoder_double` | FrozenSE-SAM with the decoder at half and double width (folds 0, 2, 4) |
+| `r2_tversky_a*_b*` | FrozenSE-SAM with other Tversky weights (folds 0, 2, 4) |
 | `baseline_unet_pretrained`, `baseline_unet_scratch`, `learning_curve`, `loss_tversky_only` | Earlier-protocol and exploratory runs, kept for completeness; not used in the paper's main tables |
