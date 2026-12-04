@@ -132,7 +132,7 @@ python tests/e2e_cpu_smoke.py path/to/mobile_sam.pt
 ```
 
 ## Data
-
+The Gleason 2019 images and pathologist annotations are publicly available from the challenge organizers (Nir et al., 2018).
 The Gleason 2019 data are distributed by the challenge organisers and are not included here. The study uses the 193 cores that carry consensus labels (folders `imagesTr`, `imagesVal`, `Generated_Labels_Train`, `labelsVal`) and the per-pathologist maps (`annotations/Map1` to `Map6`). `results/fold_manifests/` lists the cores in every partition of every fold.
 
 ## Citation
