@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
-title: "FrozenSE: A parameter-efficient adaptation framework for frozen foundation encoders in prostate cancer histopathology segmentation"
+message: "If you use this software, please cite the article below."
+title: "FrozenSE: A framework for frozen foundation encoders in prostate cancer histopathology segmentation"
 type: software
 authors:
   - family-names: Emmanuel
@@ -15,3 +15,21 @@ authors:
 repository-code: "https://github.com/michealidedia/FrozenSE"
 license: MIT
 version: 1.7.0
+doi: "10.1016/j.array.2026.101612"
+preferred-citation:
+  type: article
+  title: "FrozenSE: A framework for frozen foundation encoders in prostate cancer histopathology segmentation"
+  authors:
+    - family-names: Emmanuel
+      given-names: Jerry
+    - family-names: Anthony
+      given-names: Micheal
+    - family-names: Oyelade
+      given-names: Jelili
+  journal: "Array"
+  volume: 33
+  start: 101612
+  year: 2027
+  issn: "2590-0056"
+  doi: "10.1016/j.array.2026.101612"
+  url: "https://doi.org/10.1016/j.array.2026.101612"

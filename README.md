@@ -1,6 +1,8 @@
 # FrozenSE
 
-**A parameter-efficient adaptation framework for frozen foundation encoders in prostate cancer histopathology segmentation.**
+**FrozenSE: A framework for frozen foundation encoders in prostate cancer histopathology segmentation.**
+
+Published in *Array* 33 (2027) 101612 · [doi:10.1016/j.array.2026.101612](https://doi.org/10.1016/j.array.2026.101612) · open access (CC BY 4.0)
 
 FrozenSE turns a pretrained foundation encoder into a prompt-free tumour segmenter while keeping most of it frozen. Only the last encoder blocks are fine-tuned, and a 1.44 M-parameter decoder with squeeze-and-excitation (SE) blocks and two skip connections is trained. The same decoder and training protocol work with three encoders:
 
@@ -139,12 +141,19 @@ The Gleason 2019 data are distributed by the challenge organisers and are not in
 
 If you use this code or these results, please cite:
 
+Jerry Emmanuel, Micheal Anthony, Jelili Oyelade. FrozenSE: A framework for frozen foundation encoders in prostate cancer histopathology segmentation. *Array*, Volume 33, 2027, 101612. ISSN 2590-0056. https://doi.org/10.1016/j.array.2026.101612
+
 ```bibtex
-@article{emmanuel_frozense,
-  title   = {FrozenSE: A parameter-efficient adaptation framework for frozen foundation encoders in prostate cancer histopathology segmentation},
+@article{emmanuel2027frozense,
+  title   = {FrozenSE: A framework for frozen foundation encoders in prostate cancer histopathology segmentation},
   author  = {Emmanuel, Jerry and Anthony, Micheal and Oyelade, Jelili},
-  note    = {Manuscript under review},
-  year    = {2026}
+  journal = {Array},
+  volume  = {33},
+  pages   = {101612},
+  year    = {2027},
+  issn    = {2590-0056},
+  doi     = {10.1016/j.array.2026.101612},
+  url     = {https://doi.org/10.1016/j.array.2026.101612}
 }
 ```
 
